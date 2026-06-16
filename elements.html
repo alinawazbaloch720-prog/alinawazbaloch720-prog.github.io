@@ -1,0 +1,466 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System Elements — InkMaker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* ── Responsive — elements.html ── */
+
+    /* TV / 4K */
+    @media (min-width: 1920px) {
+      body { font-size: 18px; }
+      .page-banner { padding: 11rem 8vw 5.5rem; }
+      .section { padding: 7rem 8vw; }
+      .section.alt { padding: 7rem 8vw; }
+      h2 { font-size: 3rem; }
+      .ref-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Large monitors */
+    @media (min-width: 1440px) and (max-width: 1919px) {
+      .page-banner { padding: 10rem 6vw 5rem; }
+      .section { padding: 6rem 6vw; }
+      .ref-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Tablet */
+    @media (max-width: 899px) {
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .ref-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-showcase { max-width: 100%; }
+    }
+
+    /* Large phones */
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .page-banner { padding: 7rem 5vw 3.5rem; }
+      .page-banner h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); }
+      .section { padding: 3.5rem 5vw; }
+      .section.alt { padding: 3.5rem 5vw; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+      .ref-grid { grid-template-columns: repeat(2, 1fr); }
+      .swatch-row { gap: 0.65rem; }
+      .swatch-block { width: 42px; height: 42px; }
+      h2 { font-size: clamp(1.45rem, 5.5vw, 1.9rem); }
+      .btn-row { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Small phones */
+    @media (max-width: 479px) {
+      .page-banner { padding: 6rem 4vw 3rem; }
+      .section { padding: 3rem 4vw; }
+      .section.alt { padding: 3rem 4vw; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .swatch-row { gap: 0.5rem; }
+      .swatch-block { width: 36px; height: 36px; border-radius: 8px; }
+      .swatch-name { font-size: 0.56rem; }
+      .form-showcase { padding: 1.25rem; }
+      .main-footer { flex-direction: column; text-align: center; gap: 0.75rem; }
+      .footer-links { justify-content: center; }
+    }
+
+    /* Page-specific extras */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .ref-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .ref-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .ref-card-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: var(--font-head);
+      margin-bottom: 0.4rem;
+    }
+    .ref-card-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+    .ref-card-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Color swatch row */
+    .swatch-row {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;
+    }
+    .swatch {
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .swatch-block {
+      width: 52px; height: 52px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .swatch-name {
+      font-size: 0.65rem; color: var(--muted);
+      font-family: var(--font-mono); text-align: center;
+    }
+
+    /* Button showcase */
+    .btn-row { display: flex; gap: 0.85rem; flex-wrap: wrap; margin-top: 1.5rem; align-items: center; }
+
+    /* Form showcase box */
+    .form-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 480px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">IP</span>
+      InkMaker Pro
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="generic.html">How It Works</a></li>
+      <li><a href="elements.html" class="active">System Elements</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <p class="page-banner-label">Reference</p>
+    <h1>System Elements</h1>
+    <p>All Python classes, components, status types, UI patterns, and design tokens used across the InkMaker production line system.</p>
+  </div>
+
+
+  <!-- SECTION 1 — CLASS REFERENCE TABLE -->
+  <section class="section">
+    <p class="section-label">Python Classes</p>
+    <h2>Class Reference</h2>
+    <p class="section-desc">Every class in the production line system and what it is responsible for.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Class</th>
+          <th>Role</th>
+          <th>Key Method</th>
+          <th>Returns</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ProductionLine</code></td>
+          <td>Orchestrates all stations in one cycle</td>
+          <td><code>run_cycle()</code></td>
+          <td><code>dict</code> — good / reject / alarm</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>ComponentMaker</code></td>
+          <td>Base class — produces one component per cycle</td>
+          <td><code>process()</code></td>
+          <td>Component object</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>QualityControl</code></td>
+          <td>Inspects each component before binning</td>
+          <td><code>process(item)</code></td>
+          <td>Item if pass, <code>None</code> if fail</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>AssemblyStation</code></td>
+          <td>Joins all five components into one marker</td>
+          <td><code>process(barrel, ink, tip, cap, label)</code></td>
+          <td>Finished marker or <code>None</code></td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>BarrelMaker</code></td>
+          <td>Produces barrel (outer casing) components</td>
+          <td><code>process()</code></td>
+          <td>Barrel component</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>InkMaker</code></td>
+          <td>Fills and seals ink cartridges</td>
+          <td><code>process()</code></td>
+          <td>Ink component</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>TipMaker</code></td>
+          <td>Precision-machines writing tips</td>
+          <td><code>process()</code></td>
+          <td>Tip component</td>
+          <td><span class="badge badge-yellow">⚠ QC Watch</span></td>
+        </tr>
+        <tr>
+          <td><code>CapMaker</code></td>
+          <td>Moulds airtight caps</td>
+          <td><code>process()</code></td>
+          <td>Cap component</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+        <tr>
+          <td><code>LabelMaker</code></td>
+          <td>Prints and applies product labels</td>
+          <td><code>process()</code></td>
+          <td>Label component</td>
+          <td><span class="badge badge-green">● Active</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5">9 classes total — 8 Active, 1 on QC Watch</td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+
+  <!-- SECTION 2 — COMPONENT STATUS TYPES -->
+  <section class="section alt">
+    <p class="section-label">Status Types</p>
+    <h2>Component Statuses</h2>
+    <p class="section-desc">The three possible states for any production component across all stations.</p>
+
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-card-label">Status</div>
+        <div class="ref-card-val"><span class="badge badge-green" style="font-size:0.75rem;">● Operational</span></div>
+        <div class="ref-card-desc" style="margin-top:0.6rem;">Component passing all QC checks. Output is being binned correctly each cycle.</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-card-label">Status</div>
+        <div class="ref-card-val"><span class="badge badge-yellow" style="font-size:0.75rem;">⚠ QC Watch</span></div>
+        <div class="ref-card-desc" style="margin-top:0.6rem;">Elevated reject rate detected. No alarm yet, but this station is being monitored closely.</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-card-label">Status</div>
+        <div class="ref-card-val"><span class="badge badge-red" style="font-size:0.75rem;">✕ Alarm</span></div>
+        <div class="ref-card-desc" style="margin-top:0.6rem;">Reject count has exceeded the threshold of 5. Line supervisor has been notified. Manual intervention required.</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-card-label">Status</div>
+        <div class="ref-card-val"><span class="badge badge-blue" style="font-size:0.75rem;">◌ Idle</span></div>
+        <div class="ref-card-desc" style="margin-top:0.6rem;">Station is defined but not yet included in the active production cycle. Reserved for future line expansion.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3 — CYCLE RETURN KEYS -->
+  <section class="section">
+    <p class="section-label">Data Shape</p>
+    <h2>Cycle Return Object</h2>
+    <p class="section-desc">The dictionary returned by <code>run_cycle()</code> every time the line steps forward.</p>
+
+    <div class="two-col">
+      <div>
+        <div class="ref-grid" style="grid-template-columns:1fr;gap:0.85rem;">
+          <div class="ref-card">
+            <div class="ref-card-label">Key</div>
+            <div class="ref-card-val"><code>"good"</code></div>
+            <div class="ref-card-desc" style="margin-top:0.5rem;">Type: <code>int</code> — Total completed markers shipped since line start. Increments on each successful assembly that passes final QC.</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-card-label">Key</div>
+            <div class="ref-card-val"><code>"reject"</code></div>
+            <div class="ref-card-desc" style="margin-top:0.5rem;">Type: <code>int</code> — Cumulative component + assembly failures. Never resets. Used to evaluate the alarm threshold.</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-card-label">Key</div>
+            <div class="ref-card-val"><code>"alarm"</code></div>
+            <div class="ref-card-desc" style="margin-top:0.5rem;">Type: <code>bool</code> — <code>True</code> when <code>reject &gt; 5</code>. Automatically resets to <code>False</code> once rejects fall back below the threshold.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <pre><code># Example usage — run 10 cycles
+line = ProductionLine()
+
+for i in range(10):
+    result = line.run_cycle()
+
+    print(
+        f"Cycle {i+1:02d} | "
+        f"Shipped: {result['good']:3d} | "
+        f"Rejects: {result['reject']:3d} | "
+        f"Alarm: {'YES' if result['alarm'] else 'no'}"
+    )
+
+    if result["alarm"]:
+        notify_supervisor()
+        break</code></pre>
+        <div class="highlight-box">
+          <strong style="color:var(--accent);font-size:0.83rem;font-family:var(--font-head);">Integration Tip</strong>
+          <p style="margin-top:0.5rem;margin-bottom:0;font-size:0.875rem;">Pass <code>result</code> directly to your Flask route — serialize it with <code>jsonify(result)</code> and poll from the dashboard frontend every second.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4 — UI DESIGN TOKENS -->
+  <section class="section alt">
+    <p class="section-label">Design System</p>
+    <h2>UI Design Tokens</h2>
+    <p class="section-desc">The CSS variables and visual primitives that define the site's Aurora theme.</p>
+
+    <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem;">Color Palette</p>
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-block" style="background:#0d0d14;"></div>
+        <div class="swatch-name">--bg<br/>#0d0d14</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#181826;"></div>
+        <div class="swatch-name">--bg-card<br/>#181826</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#4f8eff;"></div>
+        <div class="swatch-name">--accent<br/>#4f8eff</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#ff6b6b;"></div>
+        <div class="swatch-name">--accent-warm<br/>#ff6b6b</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#ffcb57;"></div>
+        <div class="swatch-name">--gold<br/>#ffcb57</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-block" style="background:#3dffa0;"></div>
+        <div class="swatch-name">--green<br/>#3dffa0</div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem;">Typography</p>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <div class="ref-card-label">Headings</div>
+        <div class="ref-card-val" style="font-family:'Space Grotesk',sans-serif;font-size:1.1rem;">Space Grotesk</div>
+        <div class="ref-card-desc" style="margin-top:0.4rem;">Weights: 300 · 400 · 500 · 600 · 700</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-card-label">Body</div>
+        <div class="ref-card-val" style="font-family:'Inter',sans-serif;">Inter</div>
+        <div class="ref-card-desc" style="margin-top:0.4rem;">Weights: 300 · 400 · 500</div>
+      </div>
+      <div class="ref-card">
+        <div class="ref-card-label">Code / Mono</div>
+        <div class="ref-card-val" style="font-family:'JetBrains Mono',monospace;font-size:0.85rem;">JetBrains Mono</div>
+        <div class="ref-card-desc" style="margin-top:0.4rem;">Weights: 400 · 500</div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem;">Badges</p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="badge badge-green">● Active</span>
+      <span class="badge badge-yellow">⚠ QC Watch</span>
+      <span class="badge badge-red">✕ Alarm</span>
+      <span class="badge badge-blue">◌ Idle</span>
+    </div>
+
+    <hr class="divider" />
+
+    <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem;">Buttons</p>
+    <div class="btn-row">
+      <a href="#" class="btn btn-primary">Primary Action</a>
+      <a href="#" class="btn btn-ghost">Ghost Action</a>
+    </div>
+
+    <hr class="divider" />
+
+    <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.85rem;">Info Boxes</p>
+    <div class="highlight-box">
+      <strong style="color:var(--accent);font-size:0.83rem;font-family:var(--font-head);">Highlight Box</strong>
+      <p style="margin-top:0.4rem;margin-bottom:0;font-size:0.875rem;">Used for tips, design notes, and key takeaways. Left-border is the primary accent colour.</p>
+    </div>
+    <div class="warn-box">
+      <strong style="color:var(--accent-warm);font-size:0.83rem;font-family:var(--font-head);">Warning Box</strong>
+      <p style="margin-top:0.4rem;margin-bottom:0;font-size:0.875rem;">Used for cautions and common pitfalls. Left-border is the warm coral accent.</p>
+    </div>
+  </section>
+
+
+  <!-- SECTION 5 — FORM ELEMENTS -->
+  <section class="section">
+    <p class="section-label">Form Elements</p>
+    <h2>Input Components</h2>
+    <p class="section-desc">Standard form elements used in the contact section and any operator control panels.</p>
+
+    <div class="form-showcase">
+      <div class="form-group">
+        <label>Text Input</label>
+        <input type="text" placeholder="Enter value..." />
+      </div>
+      <div class="form-group">
+        <label>Select Dropdown</label>
+        <select>
+          <option>Option A</option>
+          <option>Option B</option>
+          <option>Option C</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Textarea</label>
+        <textarea placeholder="Multi-line input…"></textarea>
+      </div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+        <button class="btn btn-primary">Submit</button>
+        <button class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-logo">
+      <span class="footer-logo-mark"></span> InkMaker Pro
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="generic.html">How It Works</a></li>
+      <li><a href="elements.html">System Elements</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 InkMaker Pro. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>

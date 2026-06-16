@@ -1,0 +1,297 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How It Works — InkMaker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* ── Responsive — generic.html ── */
+
+    /* TV / 4K */
+    @media (min-width: 1920px) {
+      body { font-size: 18px; }
+      .page-banner { padding: 11rem 8vw 5.5rem; }
+      .section { padding: 7rem 8vw; }
+      .section.alt { padding: 7rem 8vw; }
+      h1 { font-size: 5rem; }
+      h2 { font-size: 3rem; }
+      pre { font-size: 0.9rem; }
+    }
+
+    /* Large monitors */
+    @media (min-width: 1440px) and (max-width: 1919px) {
+      .page-banner { padding: 10rem 6vw 5rem; }
+      .section { padding: 6rem 6vw; }
+    }
+
+    /* Tablet portrait */
+    @media (max-width: 899px) {
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Large phones */
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .page-banner { padding: 7rem 5vw 3.5rem; }
+      .page-banner h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); }
+      .section { padding: 3.5rem 5vw; }
+      .section.alt { padding: 3.5rem 5vw; }
+      .two-col { grid-template-columns: 1fr; gap: 1.75rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      ol li { font-size: 0.82rem; }
+      pre  { padding: 1.1rem; font-size: 0.75rem; overflow-x: auto; }
+      h2   { font-size: clamp(1.45rem, 5.5vw, 1.9rem); }
+    }
+
+    /* Small phones */
+    @media (max-width: 479px) {
+      .page-banner { padding: 6rem 4vw 3rem; }
+      .page-banner h1 { font-size: clamp(1.6rem, 9vw, 2.2rem); }
+      .section { padding: 3rem 4vw; }
+      .section.alt { padding: 3rem 4vw; }
+      pre { font-size: 0.7rem; }
+      code { font-size: 0.75em; }
+      .highlight-box, .warn-box { padding: 1rem 1.1rem; }
+      .main-footer { flex-direction: column; text-align: center; gap: 0.75rem; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="main-nav">
+    <a href="index.html" class="nav-logo">
+      <span class="nav-logo-mark">IP</span>
+      InkMaker Pro
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="generic.html" class="active">How It Works</a></li>
+      <li><a href="elements.html">System Elements</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+
+  <!-- PAGE BANNER -->
+  <div class="page-banner">
+    <p class="page-banner-label">Documentation</p>
+    <h1>How It Works</h1>
+    <p>A deep dive into the production cycle, quality control logic, animation system, and alarm mechanism that keeps the line running.</p>
+  </div>
+
+
+  <!-- SECTION 1 — PRODUCTION CYCLE -->
+  <section class="section">
+    <p class="section-label">Core Loop</p>
+    <h2>The Production Cycle</h2>
+    <p class="section-desc">Each call to <code>run_cycle()</code> moves the entire line forward by one step — producing, inspecting, and potentially assembling a finished marker.</p>
+
+    <div class="two-col">
+      <div>
+        <p>The <code>ProductionLine</code> class orchestrates five independent maker stations. On every cycle, each station produces one component which is immediately inspected by the <code>QualityControl</code> station before being placed into its designated bin queue.</p>
+
+        <p>Only when all five bins contain at least one passing component does the <code>AssemblyStation</code> fire — consuming one item from each bin and producing a finished marker. This means components persist across cycles, so a single rejected part doesn't waste the other four.</p>
+
+        <p>The cycle returns a dictionary with three keys every time it runs:</p>
+
+        <pre><code>{
+  "good":   self.shipped,    # total markers shipped
+  "reject": self.rejected,   # cumulative rejects
+  "alarm":  self.alarm       # True if rejects > 5
+}</code></pre>
+
+        <div class="highlight-box">
+          <strong style="color:var(--accent);font-size:0.85rem;font-family:var(--font-head);">⚡ Key Design Note</strong>
+          <p style="margin-top:0.5rem;margin-bottom:0;">The <code>bins</code> dictionary must live on <code>self</code>, not inside <code>run_cycle()</code>. Placing it inside the method resets all queues on every call — silently discarding perfectly good components that passed QC.</p>
+        </div>
+      </div>
+
+      <!-- Step-by-step diagram -->
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);"></div>
+        <p style="font-family:var(--font-head);font-size:0.68rem;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;">Cycle — Step by Step</p>
+        <ol style="list-style:none;padding:0;display:flex;flex-direction:column;gap:1rem;">
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span class="step-num">1</span>
+            <span style="color:var(--muted-bright);font-size:0.875rem;">Each of 5 makers calls <code>.process()</code> to produce one component</span>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span class="step-num">2</span>
+            <span style="color:var(--muted-bright);font-size:0.875rem;"><code>QualityControl.process(item)</code> inspects each component — pass goes to bin, fail increments <code>rejected</code></span>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span class="step-num">3</span>
+            <span style="color:var(--muted-bright);font-size:0.875rem;">If all 5 bins are non-empty, <code>AssemblyStation.process()</code> fires and pops one from each</span>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span class="step-num">4</span>
+            <span style="color:var(--muted-bright);font-size:0.875rem;">A successful assembly increments <code>shipped</code>; a failed one increments <code>rejected</code></span>
+          </li>
+          <li style="display:flex;gap:1rem;align-items:flex-start;">
+            <span class="step-num">5</span>
+            <span style="color:var(--muted-bright);font-size:0.875rem;"><code>alarm = rejected &gt; 5</code> is evaluated and the result dict is returned to the caller</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 2 — QUALITY CONTROL -->
+  <section class="section alt">
+    <p class="section-label">Quality Control</p>
+    <h2>The QC Gate</h2>
+    <p class="section-desc">Every component passes through inspection before it can join the assembly queue — no shortcuts, no exceptions.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Per-Component Inspection</h3>
+        <p>Each of the five parts is inspected independently. A barrel failure has zero effect on whether the ink cartridge passes — they are evaluated in complete isolation.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗑️</div>
+        <h3>Cumulative Reject Counter</h3>
+        <p>Failed parts increment <code>self.rejected</code>. This counter grows across all cycles and never resets, giving a truthful picture of overall line health over time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗃️</div>
+        <h3>Bin Persistence</h3>
+        <p>Passing parts sit in their bin until a full set is available. A tip that passes in cycle 3 can still be used in cycle 7 if the other parts weren't ready yet.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3>Auto Alarm Threshold</h3>
+        <p>When <code>self.rejected</code> exceeds 5, <code>self.alarm</code> is set to <code>True</code>. The flag resets to <code>False</code> automatically once rejects fall back below the limit.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 3 — ANIMATION SYSTEM -->
+  <section class="section">
+    <p class="section-label">Visualisation</p>
+    <h2>The Animation Loop</h2>
+    <p class="section-desc">The production line is visualised in real time using Matplotlib's FuncAnimation at 100ms intervals, giving a smooth live view.</p>
+
+    <div class="two-col">
+      <div>
+        <p>The <code>update(frame)</code> function is called 10 times per second. On each call it clears the axes, redraws the station rectangles, moves all active items forward by <code>0.15</code> units, and colours them green (good) or red (bad).</p>
+        <p>Items that move past <code>x = 11</code> are counted and removed from the list. Rejected items that travel past <code>x = 5</code> are visually dropped to <code>y = 1</code>, showing them falling off the conveyor.</p>
+
+        <hr class="divider" />
+
+        <p style="font-family:var(--font-head);font-size:0.75rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.85rem;">Key Fixes Applied</p>
+        <ul style="color:var(--muted-bright);font-size:0.875rem;display:flex;flex-direction:column;gap:0.55rem;list-style:none;padding:0;">
+          <li style="display:flex;gap:0.6rem;"><span style="color:var(--green);">✓</span> Added <code>import random</code> and <code>import matplotlib</code></li>
+          <li style="display:flex;gap:0.6rem;"><span style="color:var(--green);">✓</span> Defined <code>fig, ax = plt.subplots()</code> before animation call</li>
+          <li style="display:flex;gap:0.6rem;"><span style="color:var(--green);">✓</span> Initialised <code>items = []</code>, <code>good = 0</code>, <code>rejects = 0</code> globally</li>
+          <li style="display:flex;gap:0.6rem;"><span style="color:var(--green);">✓</span> Flattened nested quality logic to a ternary: <code>"BAD" if random() &lt; 0.15 else "GOOD"</code></li>
+          <li style="display:flex;gap:0.6rem;"><span style="color:var(--green);">✓</span> Replaced <code>x = 100</code> sentinel with proper list filtering</li>
+        </ul>
+
+        <div class="warn-box" style="margin-top:1.5rem;">
+          <strong style="color:var(--accent-warm);font-size:0.85rem;font-family:var(--font-head);">⚠ Common Pitfall</strong>
+          <p style="margin-top:0.5rem;margin-bottom:0;font-size:0.875rem;">Never reset <code>items</code> inside <code>update()</code> — you'll clear every in-flight item on every frame and the conveyor will appear empty.</p>
+        </div>
+      </div>
+
+      <div>
+        <pre><code>def update(frame):
+    global good, rejects
+    ax.cla()
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 5)
+
+    # Draw station rectangles
+    for x, label in zip(stations, labels):
+        ax.add_patch(
+            plt.Rectangle((x, 2), 1, 1, fill=True)
+        )
+        ax.text(x + 0.1, 3.3, label)
+
+    # Spawn a new item probabilistically
+    if random.random() < 0.3:
+        quality = (
+            "BAD" if random.random() < 0.15
+            else "GOOD"
+        )
+        items.append({"x": 0, "quality": quality})
+
+    # Move and draw each item
+    for item in items:
+        item["x"] += 0.15
+        color = "lime" if item["quality"] == "GOOD" \
+                else "red"
+        ax.scatter(item["x"], 2.5, s=300, c=color)
+
+    # Count finished items, remove off-screen
+    for item in [i for i in items if i["x"] > 11]:
+        if item["quality"] == "BAD":
+            rejects += 1
+        else:
+            good += 1
+    items[:] = [i for i in items if i["x"] <= 11]
+
+    # Overlay counters
+    ax.set_title(
+        f"Good: {good}  |  Rejects: {rejects}",
+        color="white"
+    )</code></pre>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 4 — INTERFACES -->
+  <section class="section alt">
+    <p class="section-label">Interfaces</p>
+    <h2>Three Layers of Visibility</h2>
+    <p class="section-desc">Beyond the simulation engine, three separate interfaces expose line state to different audiences and use cases.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="card">
+        <div class="card-icon">🖥️</div>
+        <h3>HMI — Matplotlib</h3>
+        <p>A real-time animated conveyor belt rendered with Matplotlib's FuncAnimation. Items move left-to-right, colour-coded green for good and red for bad, with rejects visually falling off the line.</p>
+        <p style="margin-top:0.75rem;"><span class="badge badge-blue">Local</span></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Web Dashboard — Flask</h3>
+        <p>An operator control panel served via Flask. Supports start, stop, and reset commands with live counters streaming via a simple polling endpoint.</p>
+        <p style="margin-top:0.75rem;"><span class="badge badge-blue">HTTP</span></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Telemetry — InfluxDB + Grafana</h3>
+        <p>Every cycle writes temperature, production count, and machine state to InfluxDB. Grafana dashboards visualise time-series trends with configurable alert thresholds.</p>
+        <p style="margin-top:0.75rem;"><span class="badge badge-blue">Time-Series</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-logo">
+      <span class="footer-logo-mark"></span> InkMaker Pro
+    </div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="generic.html">How It Works</a></li>
+      <li><a href="elements.html">System Elements</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 InkMaker Pro. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
